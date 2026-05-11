@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Détails du Produit – Celenya Bijoux</title>
+
+<style>
+:root{
+    --gold:#d4a066;
+    --gold-light:#f9e3c4;
+    --dark:#222;
+    --muted:#7a5f42;
+}
+body{
+    margin:0;font-family:"Poppins", sans-serif;background:#ffffff;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;   
+    background:#fff;
+    border-bottom:2px solid #d4b28c;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    box-sizing:border-box;  
+    z-index:999;
+}
+
+header h1{font-size:28px;letter-spacing:2px;color:#222;margin:0;}
+header h1 span{color:var(--gold);}
+nav a{
+    margin:0 12px;font-weight:600;color:#444;text-decoration:none;transition:.3s;
+}
+nav a:hover, nav a.active{color:var(--gold);} 
+
+main{padding-top:120px;}
+
+.container{
+    max-width:1200px;margin:auto;padding:20px 30px;display:flex;gap:50px;
+}
+.product-img{flex:1;text-align:center;}
+.product-img img{
+    width:100%;max-width:420px;border-radius:10px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.15);
+}
+.product-info{
+    flex:1;background:#f9f5ef;border:1px solid #d4b28c;
+    padding:25px;border-radius:10px;
+}
+.product-info h2{color:var(--gold);margin-top:0;}
+.price{font-size:24px;font-weight:700;color:#d4a066;margin:15px 0;}
+.description{color:var(--muted);line-height:1.6;margin-bottom:25px;}
+
+.button{
+    display:inline-block;background:var(--gold);
+    color:white;padding:10px 18px;font-size:16px;
+    border-radius:6px;font-weight:600;text-decoration:none;
+    cursor:pointer;
+}
+.button:hover{opacity:.9;}
+
+@media(max-width:900px){.container{flex-direction:column;}}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>
+        <span>CELENYA</span> <span style="color:var(--gold)">BIJOUX</span>
+    </h1>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="details-produit.html" class="active">Détails Produit</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">À propos</a>
+    </nav>
+</header>
+
+
+<main>
+    <a href="produits.html" class="back" style="margin-left:30px; font-size:18px; text-decoration:none; color:var(--gold); font-weight:600;">← Retour</a>
+    <div class="container">
+
+        <div class="product-img">
+            <img id="p-img" src="" alt="Produit">
+        </div>
+
+        <div class="product-info">
+            <h2 id="p-name">Nom du produit</h2>
+            <div class="price" id="p-price">0 MAD</div>
+            <p class="description" id="p-desc">Description ici...</p>
+            <a class="button" id="add-btn">Ajouter au panier</a>
+        </div>
+
+    </div>
+</main>
+
+<footer style="text-align:center;padding:20px;color:#444;">
+    © 2025 Celenya Bijoux — Tous droits réservés
+</footer>
+
+<script>
+
+const produits = {
+    1:{
+        name:"Bague Élégante",
+        price:"120 MAD",
+        img:"https://www.bachet.fr/2670-large_default/ring-rock.jpg",
+        desc:"Une bague élégante au design raffiné, parfaite pour toutes les occasions. \
+Sculpée avec une finition or brillante, elle offre un look chic et intemporel. \
+Idéale pour compléter vos tenues de soirée ou ajouter une touche glamour au quotidien."
+    },
+    2:{
+        name:"Bague Dorée Fine",
+        price:"95 MAD",
+        img:"https://www.marc-orian.com/dw/image/v2/BCQS_PRD/on/demandware.static/-/Sites-THOM_CATALOG/default/dwc88d09da/images/13660074990-master_MO.jpg?sw=474&sh=474",
+        desc:"Une bague dorée minimaliste au style moderne et discret. \
+Sa finesse lui permet d’être portée seule ou combinée avec d’autres bagues. \
+Un accessoire intemporel qui reflète élégance et simplicité."
+    },
+    3:{
+        name:"Bague Sphère",
+        price:"110 MAD",
+        img:"https://www.elietop.com/cdn/shop/files/BagueSphereDiamants2.png?v=1751966938&width=823",
+        desc:"Bague décorée d’une sphère brillante au centre, symbole de lumière et d’équilibre. \
+Son design unique attire l’attention sans être extravagant. \
+Une pièce parfaite pour sublimer votre style."
+    },
+    4:{
+        name:"Bague Minimaliste",
+        price:"80 MAD",
+        img:"https://i.etsystatic.com/24717971/r/il/c42a50/6287547342/il_fullxfull.6287547342_hvvq.jpg",
+        desc:"Une bague simple mais extrêmement élégante. \
+Sa forme épurée s’adapte à tous les styles et convient à un usage quotidien. \
+L’accessoire parfait pour celles qui aiment la discrétion."
+    },
+    5:{
+        name:"Bracelet Perlé",
+        price:"130 MAD",
+        img:"https://natura-zen.net/cdn/shop/products/FDP3_1200x1200.jpg?v=1669280171",
+        desc:"Bracelet composé de perles dorées soigneusement assemblées pour un style luxueux. \
+Léger et confortable, il apporte une touche délicate à votre poignet. \
+Idéal pour des looks chics ou décontractés."
+    },
+    6:{
+        name:"Bracelet Fin Doré",
+        price:"115 MAD",
+        img:"https://www.vanessa-tugendhaft.com/layout/uploads/2024/06/Bracelet-Chaine-Diamants-Or-Jaune-UNION2-scaled.jpg",
+        desc:"Bracelet fin d’inspiration haute joaillerie. \
+Son éclat discret le rend parfait pour une utilisation quotidienne. \
+Un must-have pour compléter votre collection."
+    },
+    7:{
+        name:"Bracelet Double Chaîne",
+        price:"140 MAD",
+        img:"https://media.cdnws.com/_i/242348/8577/2022/77/dieyuro-bracelets-en-acier-inoxydable-316l-pour-femmes-vintage-couleur-or-pendentif-rond-mode-filles-f.jpeg",
+        desc:"Bracelet tendance avec deux chaînes pour un effet superposé. \
+Moderne et chic, il se porte facilement avec toutes vos tenues. \
+Son pendentif rond ajoute une touche d’originalité."
+    },
+    8:{
+        name:"Bracelet Charme",
+        price:"120 MAD",
+        img:"https://starlitebyj.com/cdn/shop/files/FullSizeRender_f0b25d1b-1996-472a-8d5d-ce59420eee66_800x.jpg?v=1717015995",
+        desc:"Bracelet orné de charms raffinés inspirés de la féminité et de l’élégance. \
+Un accessoire expressif qui reflète votre personnalité. \
+Idéal comme cadeau symbolique."
+    },
+    9:{
+        name:"Collier Doré",
+        price:"160 MAD",
+        img:"https://www.comptoirdore.com/22052-home_default/collier-grazia-medaille-a-graver.jpg",
+        desc:"Collier classique avec une belle finition dorée. \
+Sa médaille simple mais élégante peut être portée au quotidien. \
+Un bijou intemporel qui sublime le cou."
+    },
+    10:{
+        name:"Collier Élégant",
+        price:"175 MAD",
+        img:"https://www.gragena.fr/_i/270795/p%7B710%7D-4504/2455/4/horus.jpeg",
+        desc:"Collier sophistiqué au design luxueux. \
+Il apporte une touche de charme et de prestance. \
+Parfait pour les grandes occasions et soirées."
+    },
+    11:{
+        name:"Collier Perle Dorée",
+        price:"150 MAD",
+        img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5GZOqihWVli7-OtgC7Ef9B46MmbODSl5FYw&s",
+        desc:"Un collier élégant composé d’une perle dorée centrale. \
+Un symbole de pureté et style raffiné. \
+Convient à toutes les femmes élégantes."
+    },
+    12:{
+        name:"Collier Minimal",
+        price:"145 MAD",
+        img:"https://www.bijourama.com/media/produits/myc-paris/img/collier-femme-myc-paris--square_dp0741-rg-c-4_1140x1140.jpg",
+        desc:"Collier fin, simple et moderne. \
+Son charme discret lui permet de se porter avec n’importe quelle tenue. \
+Un essentiel pour un style minimaliste."
+    },
+    13:{
+        name:"Boucles Dorées",
+        price:"90 MAD",
+        img:"https://www.comptoirdore.com/11778-thickbox_default/boucles-d-oreilles-diane.jpg",
+        desc:"Boucles d’oreilles dorées au design chic et raffiné. \
+Leur finition brillante attire la lumière pour un effet glamour. \
+Un accessoire parfait pour compléter vos looks."
+    },
+    14:{
+        name:"Boucles Perles",
+        price:"110 MAD",
+        img:"https://olady.ma/wp-content/uploads/2025/05/Boucles-doreilles-Perles-Spheres-Femme.png",
+        desc:"Boucles ornées de perles élégantes. \
+Une touche féminine et intemporelle. \
+Convient aux événements comme au quotidien."
+    },
+    15:{
+        name:"Boucles Anneaux",
+        price:"100 MAD",
+        img:"https://atelier-amaya.com/media/catalog/product/3/9/397bef48-97ae-40e8-b46a-front.jpg?quality=100&fit=bounds&height=900&width=900",
+        desc:"Anneaux dorés classiques, indispensables dans toute collection. \
+Légers, élégants et très tendance. \
+Ils s’accordent avec toutes vos tenues."
+    },
+    16:{
+        name:"Boucles Luxe",
+        price:"150 MAD",
+        img:"https://img.leboncoin.fr/api/v1/lbcpb1/images/7d/a7/c7/7da7c77f0f67acfa8eba8dd599b85ac62b62e8bd.jpg?rule=ad-image",
+        desc:"Boucles d'oreilles luxueuses avec une finition éclatante. \
+Elles reflètent sophistication et élégance. \
+Parfaites pour les occasions où vous voulez briller."
+    }
+};
+
+
+const id = new URLSearchParams(window.location.search).get('id');
+
+if(produits[id]){
+    document.getElementById('p-name').textContent = produits[id].name;
+    document.getElementById('p-price').textContent = produits[id].price;
+    document.getElementById('p-img').src = produits[id].img;
+    document.getElementById('p-desc').textContent = produits[id].desc;
+}
+
+function ajouterAuPanier(id, nom, prix, img){
+    const panier = JSON.parse(localStorage.getItem("panier")) || [];
+    panier.push({id, nom, prix, img});
+    localStorage.setItem("panier", JSON.stringify(panier));
+    alert("Produit ajouté au panier !");
+}
+
+document.getElementById("add-btn").onclick = function(){
+    ajouterAuPanier(id, produits[id].name, produits[id].price, produits[id].img);
+};
+</script>
+
+</body>
+</html>

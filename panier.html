@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panier – Celenya Bijoux</title>
+
+<style>
+:root{
+    --gold:#d4a066;
+    --gold-light:#f9e3c4;
+    --dark:#222;
+    --muted:#7a5f42;
+}
+
+body{
+    margin:0;
+    font-family:"Poppins", sans-serif;
+    background:#ffffff;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;   
+    background:#fff;
+    border-bottom:2px solid #d4b28c;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    box-sizing:border-box;  
+    z-index:999;
+}
+
+header h1{
+    font-size:28px;
+    letter-spacing:2px;
+    margin:0;
+    color:#222;
+}
+header h1 span{color:var(--gold);}
+
+nav a{
+    margin:0 12px;
+    font-weight:600;
+    color:#444;
+    text-decoration:none;
+}
+nav a:hover,
+nav a.active{
+    color:var(--gold);
+}
+
+main{
+    padding-top:120px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:20px;
+}
+
+.back{
+    display:inline-block;
+    margin-bottom:15px;
+    font-size:18px;
+    color:var(--gold);
+    font-weight:600;
+    text-decoration:none;
+}
+
+.panier-item{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    padding:15px;
+    border:1px solid #e6d8c7;
+    margin-bottom:15px;
+    border-radius:10px;
+    background:#f9f5ef;
+}
+
+.panier-item img{
+    width:100px;
+    height:100px;
+    object-fit:cover;
+    border-radius:8px;
+    border:2px solid var(--gold-light);
+}
+
+.item-info h3{
+    margin:0;
+    color:var(--gold);
+}
+.item-info p{
+    margin:5px 0;
+    color:#444;
+    font-size:15px;
+}
+
+.remove{
+    background:#b33a3a;
+    color:white;
+    padding:8px 12px;
+    font-size:14px;
+    border-radius:6px;
+    cursor:pointer;
+    border:none;
+}
+
+.total{
+    font-size:22px;
+    font-weight:700;
+    text-align:right;
+    margin-top:20px;
+    color:var(--gold);
+}
+
+.empty{
+    text-align:center;
+    font-size:20px;
+    color:#555;
+    margin-top:40px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>
+        <span>CELENYA</span> <span style="color:var(--gold)">BIJOUX</span>
+    </h1>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="details-produit.html">Détails Produit</a>
+        <a href="panier.html" class="active">Panier</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">À propos</a>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+
+        
+        <a href="produits.html" class="back">← Retour aux produits</a>
+
+        <h2 style="color:var(--gold);">Votre Panier</h2>
+
+        <div id="panier-list"></div>
+        <div id="total" class="total"></div>
+
+    </div>
+</main>
+
+<footer style="text-align:center;padding:20px;color:#444;">
+    © 2025 Celenya Bijoux — Tous droits réservés
+</footer>
+
+<script>
+
+function afficherPanier(){
+    const panier = JSON.parse(localStorage.getItem("panier")) || [];
+    const list = document.getElementById("panier-list");
+    const totalDiv = document.getElementById("total");
+
+    list.innerHTML = "";
+    let total = 0;
+
+    if(panier.length === 0){
+        list.innerHTML = "<p class='empty'>Votre panier est vide.</p>";
+        totalDiv.textContent = "";
+        return;
+    }
+
+    panier.forEach((item, idx)=>{
+        total += parseFloat(item.prix);
+
+        list.innerHTML += `
+            <div class="panier-item">
+                <img src="${item.img}" alt="">
+                <div class="item-info">
+                    <h3>${item.nom}</h3>
+                    <p>${item.prix} MAD</p>
+                </div>
+                <button class="remove" onclick="supprimer(${idx})">Supprimer</button>
+            </div>
+        `;
+    });
+
+    totalDiv.textContent = "Total: " + total + " MAD";
+}
+
+function supprimer(i){
+    const panier = JSON.parse(localStorage.getItem("panier")) || [];
+    panier.splice(i, 1);
+    localStorage.setItem("panier", JSON.stringify(panier));
+    afficherPanier();
+}
+
+afficherPanier();
+</script>
+
+</body>
+</html>

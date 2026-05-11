@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Celenya Bijoux - Produits</title>
+
+<style>
+:root{
+    --gold:#d4a066;
+}
+
+body{
+    margin:0;font-family:'Poppins',sans-serif;
+    background:#ffffff;color:#333;
+}
+a{text-decoration:none;color:#444;}
+h1,h2,h3{margin:0;}
+
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;
+    background:#fff;
+    border-bottom:2px solid #d4a066;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    box-sizing:border-box;
+    z-index:999;
+}
+main{padding-top:110px;}
+
+header h1{
+    font-size:28px;
+    letter-spacing:2px;
+    margin:0;
+    color:var(--gold);     
+    font-weight:700;
+}
+
+nav a{
+    margin:0 12px;
+    font-weight:600;
+    color:#444;
+    text-decoration:none;
+}
+nav a:hover,
+nav a.active{
+    color:var(--gold);
+}
+
+.page-head{
+    text-align:center;margin-top:10px;padding:10px 20px;
+}
+.page-head h2{color:#d4a066;font-size:30px;margin-bottom:6px;}
+.page-head p{color:#7a5f42;margin-top:6px;}
+
+.produits-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+    padding:20px 40px 60px;
+    max-width:1200px;margin:0 auto;
+}
+
+.produit{
+    background:#f9f5ef;
+    border:1px solid #d4b28c;
+    padding:14px;
+    text-align:center;
+    border-radius:6px;
+    transition:.25s;
+    display:flex;flex-direction:column;gap:10px;
+    min-height:320px;
+}
+.produit:hover{
+    transform:translateY(-6px);
+    background:#fff6ea;
+}
+
+.produit .img{
+    width:100%;height:170px;border-radius:6px;overflow:hidden;
+}
+.produit .img img{
+    width:100%;height:100%;object-fit:cover;display:block;
+}
+
+.produit h4{
+    margin:6px 0 0;font-size:16px;color:#7a5f42;
+}
+.produit .prix{
+    margin-top:auto;font-weight:700;color:#d4a066;font-size:16px;
+}
+
+.card-actions{
+    display:flex;gap:8px;justify-content:center;margin-top:8px;
+}
+.btn{
+    display:inline-block;background:#d4a066;color:#fff;
+    padding:8px 12px;border-radius:6px;font-weight:600;
+    cursor:pointer;border:none;
+}
+.btn:hover{opacity:.95;}
+
+
+footer{
+    text-align:center;padding:18px;background:#fff;
+    border-top:2px solid #d4a066;margin-top:40px;color:#7a5f42;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>CELENYA BIJOUX</h1>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html" class="active">Produits</a>
+        <a href="details-produit.html">Détails Produit</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html">Contact</a>
+        <a href="about.html">À propos</a>
+    </nav>
+</header>
+
+<main>
+
+    <section class="page-head">
+        <h2>Notre Collection Complète</h2>
+        <p>Choisissez parmi nos bagues, bracelets, colliers et boucles.</p>
+    </section>
+
+    <section class="produits-grid" id="grid">
+
+        
+        <article class="produit" data-type="bagues" data-id="1">
+            <div class="img"><img src="https://www.bachet.fr/2670-large_default/ring-rock.jpg"></div>
+            <h4>Bague Élégante</h4>
+            <div class="prix">120 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=1">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(1,'Bague Élégante',120,'https://www.bachet.fr/2670-large_default/ring-rock.jpg')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="bagues" data-id="2">
+            <div class="img"><img src="https://www.marc-orian.com/dw/image/v2/BCQS_PRD/on/demandware.static/-/Sites-THOM_CATALOG/default/dwc88d09da/images/13660074990-master_MO.jpg?sw=474&sh=474"></div>
+            <h4>Bague Dorée Fine</h4>
+            <div class="prix">95 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=2">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(2,'Bague Dorée Fine',95,'https://www.marc-orian.com/dw/image/v2/BCQS_PRD/on/demandware.static/-/Sites-THOM_CATALOG/default/dwc88d09da/images/13660074990-master_MO.jpg?sw=474&sh=474')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="bagues" data-id="3">
+            <div class="img"><img src="https://www.elietop.com/cdn/shop/files/BagueSphereDiamants2.png?v=1751966938&width=823"></div>
+            <h4>Bague Minimaliste</h4>
+            <div class="prix">110 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=3">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(3,'Bague Minimaliste',110,'https://www.elietop.com/cdn/shop/files/BagueSphereDiamants2.png?v=1751966938&width=823')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="bagues" data-id="4">
+            <div class="img"><img src="https://i.etsystatic.com/24717971/r/il/c42a50/6287547342/il_fullxfull.6287547342_hvvq.jpg"></div>
+            <h4>Bague Minimaliste</h4>
+            <div class="prix">80 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=4">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(4,'Bague Minimaliste',80,'https://i.etsystatic.com/24717971/r/il/c42a50/6287547342/il_fullxfull.6287547342_hvvq.jpg')">Ajouter au panier</button>
+            </div>
+        </article>
+
+
+        <article class="produit" data-type="bracelets" data-id="5">
+            <div class="img"><img src="https://natura-zen.net/cdn/shop/products/FDP3_1200x1200.jpg?v=1669280171"></div>
+            <h4>Bracelet Perlé</h4>
+            <div class="prix">130 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=5">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(5,'Bracelet Perlé',130,'https://natura-zen.net/cdn/shop/products/FDP3_1200x1200.jpg?v=1669280171')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="bracelets" data-id="6">
+            <div class="img"><img src="https://www.vanessa-tugendhaft.com/layout/uploads/2024/06/Bracelet-Chaine-Diamants-Or-Jaune-UNION2-scaled.jpg"></div>
+            <h4>Bracelet Fin Doré</h4>
+            <div class="prix">115 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=6">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(6,'Bracelet Fin Doré',115,'https://i.imgur.com/z5sZu1U.png')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="bracelets" data-id="7">
+            <div class="img"><img src="https://media.cdnws.com/_i/242348/8577/2022/77/dieyuro-bracelets-en-acier-inoxydable-316l-pour-femmes-vintage-couleur-or-pendentif-rond-mode-filles-f.jpeg"></div>
+            <h4>Bracelet Double Chaîne</h4>
+            <div class="prix">140 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=7">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(7,'Bracelet Double Chaîne',140,'https://media.cdnws.com/_i/242348/8577/2022/77/dieyuro-bracelets-en-acier-inoxydable-316l-pour-femmes-vintage-couleur-or-pendentif-rond-mode-filles-f.jpeg')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="bracelets" data-id="8">
+            <div class="img"><img src="https://starlitebyj.com/cdn/shop/files/FullSizeRender_f0b25d1b-1996-472a-8d5d-ce59420eee66_800x.jpg?v=1717015995"></div>
+            <h4>Bracelet Charme</h4>
+            <div class="prix">120 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=8">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(8,'Bracelet Charme',120,'https://starlitebyj.com/cdn/shop/files/FullSizeRender_f0b25d1b-1996-472a-8d5d-ce59420eee66_800x.jpg?v=1717015995')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        
+        <article class="produit" data-type="colliers" data-id="9">
+            <div class="img"><img src="https://www.comptoirdore.com/22052-home_default/collier-grazia-medaille-a-graver.jpg"></div>
+            <h4>Collier Doré</h4>
+            <div class="prix">160 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=9">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(9,'Collier Doré',160,'https://www.comptoirdore.com/22052-home_default/collier-grazia-medaille-a-graver.jpg')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="colliers" data-id="10">
+            <div class="img"><img src="https://www.gragena.fr/_i/270795/p%7B710%7D-4504/2455/4/horus.jpeg"></div>
+            <h4>Collier Élégant</h4>
+            <div class="prix">175 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=10">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(10,'Collier Élégant',175,'https://www.gragena.fr/_i/270795/p%7B710%7D-4504/2455/4/horus.jpeg')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="colliers" data-id="11">
+            <div class="img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5GZOqihWVli7-OtgC7Ef9B46MmbODSl5FYw&s"></div>
+            <h4>Collier Perle Dorée</h4>
+            <div class="prix">150 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=11">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(11,'Collier Perle Dorée',150,'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5GZOqihWVli7-OtgC7Ef9B46MmbODSl5FYw&s')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="colliers" data-id="12">
+            <div class="img"><img src="https://www.bijourama.com/media/produits/myc-paris/img/collier-femme-myc-paris--square_dp0741-rg-c-4_1140x1140.jpg"></div>
+            <h4>Collier Minimal</h4>
+            <div class="prix">145 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=12">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(12,'Collier Minimal',145,'https://www.bijourama.com/media/produits/myc-paris/img/collier-femme-myc-paris--square_dp0741-rg-c-4_1140x1140.jpg')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        
+        <article class="produit" data-type="boucles" data-id="13">
+            <div class="img"><img src="https://www.comptoirdore.com/11778-thickbox_default/boucles-d-oreilles-diane.jpg"></div>
+            <h4>Boucles Dorées</h4>
+            <div class="prix">90 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=13">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(13,'Boucles Dorées',90,'https://www.comptoirdore.com/11778-thickbox_default/boucles-d-oreilles-diane.jpg')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="boucles" data-id="14">
+            <div class="img"><img src="https://olady.ma/wp-content/uploads/2025/05/Boucles-doreilles-Perles-Spheres-Femme.png"></div>
+            <h4>Boucles Perles</h4>
+            <div class="prix">110 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=14">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(14,'Boucles Perles',110,'https://olady.ma/wp-content/uploads/2025/05/Boucles-doreilles-Perles-Spheres-Femme.png')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="boucles" data-id="15">
+            <div class="img"><img src="https://atelier-amaya.com/media/catalog/product/3/9/397bef48-97ae-40e8-b46a-front.jpg?quality=100&fit=bounds&height=900&width=900"></div>
+            <h4>Boucles Anneaux</h4>
+            <div class="prix">100 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=15">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(15,'Boucles Anneaux',100,'https://atelier-amaya.com/media/catalog/product/3/9/397bef48-97ae-40e8-b46a-front.jpg?quality=100&fit=bounds&height=900&width=900')">Ajouter au panier</button>
+            </div>
+        </article>
+
+        <article class="produit" data-type="boucles" data-id="16">
+            <div class="img"><img src="https://img.leboncoin.fr/api/v1/lbcpb1/images/7d/a7/c7/7da7c77f0f67acfa8eba8dd599b85ac62b62e8bd.jpg?rule=ad-image"></div>
+            <h4>Boucles Luxe</h4>
+            <div class="prix">150 MAD</div>
+            <div class="card-actions">
+                <a class="btn" href="details-produit.html?id=16">Voir détails</a>
+                <button class="btn" onclick="ajouterAuPanier(16,'Boucles Luxe',150,'https://img.leboncoin.fr/api/v1/lbcpb1/images/7d/a7/c7/7da7c77f0f67acfa8eba8dd599b85ac62b62e8bd.jpg?rule=ad-image')">Ajouter au panier</button>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<footer>
+    © 2025 Celenya Bijoux — Tous droits réservés
+</footer>
+
+<script>
+
+const params = new URLSearchParams(location.search);
+const cat = params.get('cat');
+document.querySelectorAll('.produit').forEach(p=>{
+    if(cat && p.dataset.type !== cat) p.style.display="none";
+});
+
+
+function ajouterAuPanier(id, nom, prix, img){
+    const panier = JSON.parse(localStorage.getItem("panier")) || [];
+    panier.push({id, nom, prix, img});
+    localStorage.setItem("panier", JSON.stringify(panier));
+    alert("Produit ajouté au panier !");
+}
+</script>
+
+</body>
+</html> 

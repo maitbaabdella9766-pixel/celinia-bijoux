@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact – Celenya Bijoux</title>
+
+<style>
+:root{
+    --gold:#d4a066;
+    --gold-light:#f9e3c4;
+    --dark:#222;
+    --muted:#7a5f42;
+}
+
+body{
+    margin:0;
+    font-family:"Poppins", sans-serif;
+    background:#ffffff;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;   
+    background:#fff;
+    border-bottom:2px solid #d4b28c;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    box-sizing:border-box;  
+    z-index:999;
+}
+
+header h1{
+    font-size:28px;
+    letter-spacing:2px;
+    margin:0;
+    color:#222;
+}
+header h1 span{color:var(--gold);}
+
+nav a{
+    margin:0 12px;
+    font-weight:600;
+    color:#444;
+    text-decoration:none;
+}
+nav a:hover,
+nav a.active{
+    color:var(--gold);
+}
+
+main{padding-top:120px;}
+
+.container{
+    max-width:700px;
+    margin:auto;
+    padding:20px;
+}
+
+h2{
+    text-align:center;
+    color:var(--gold);
+    margin-bottom:20px;
+    font-size:28px;
+}
+
+form{
+    background:#f9f5ef;
+    border:1px solid #e6d8c7;
+    padding:25px;
+    border-radius:12px;
+}
+
+.row{
+    display:flex;
+    gap:20px;
+    width:100%;
+}
+.row div{flex:1;}
+
+label{
+    font-weight:600;
+    color:#444;
+}
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0 20px;
+    border-radius:8px;
+    border:1px solid #d4b28c;
+    font-size:15px;
+}
+
+textarea{
+    resize:vertical;
+    min-height:130px;
+}
+
+button{
+    background:var(--gold);
+    color:white;
+    padding:12px 20px;
+    border:none;
+    font-size:16px;
+    font-weight:600;
+    border-radius:8px;
+    cursor:pointer;
+    width:100%;
+}
+button:hover{opacity:.9;}
+
+#msg-success{
+    display:none;
+    background:#d5f5d1;
+    color:#27632a;
+    padding:12px;
+    margin-bottom:20px;
+    border-radius:8px;
+    border:1px solid #a3dba1;
+    text-align:center;
+}
+
+@media(max-width:700px){
+    .row{flex-direction:column;}
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>
+        <span>CELENYA</span> <span style="color:var(--gold)">BIJOUX</span>
+    </h1>
+
+    <nav>
+        <a href="index.html">Accueil</a>
+        <a href="produits.html">Produits</a>
+        <a href="details-produit.html">Détails Produit</a>
+        <a href="panier.html">Panier</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="about.html">À propos</a>
+    </nav>
+</header>
+
+<main>
+    <div class="container">
+
+        <h2>Contactez-nous</h2>
+
+        <div id="msg-success">Votre message a été envoyé avec succès !</div>
+
+        <form id="contactForm">
+
+            <div class="row">
+                <div>
+                    <label>Nom :</label>
+                    <input type="text" id="nom" required>
+                </div>
+
+                <div>
+                    <label>Prénom :</label>
+                    <input type="text" id="prenom" required>
+                </div>
+            </div>
+
+            <label>Numéro de téléphone :</label>
+            <input type="tel" id="telephone" required>
+
+            <label>Email :</label>
+            <input type="email" id="email" required>
+
+            <div class="row">
+                <div>
+                    <label>Ville :</label>
+                    <input type="text" id="ville" required>
+                </div>
+
+                <div>
+                    <label>Adresse :</label>
+                    <input type="text" id="adresse" required>
+                </div>
+            </div>
+
+            <label>Message :</label>
+            <textarea id="message" required></textarea>
+
+            <button type="submit">Envoyer</button>
+        </form>
+
+    </div>
+</main>
+
+<footer style="text-align:center;padding:20px;color:#444;">
+    © 2025 Celenya Bijoux — Tous droits réservés
+</footer>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    document.getElementById("msg-success").style.display = "block";
+
+    document.querySelectorAll("input, textarea").forEach(el => el.value = "");
+
+    setTimeout(()=>{
+        document.getElementById("msg-success").style.display = "none";
+    }, 4000);
+});
+</script>
+
+</body>
+</html>
